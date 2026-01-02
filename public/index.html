@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <script>
+        var pin = "4567";
+        var attemptCount = 3;
+        var lockTime = 10;
+        function verifyClick() {
+
+            var txtPin = document.getElementById("txtPin").value;
+            var container = document.getElementById("lblVerifytxt");
+
+            if (txtPin === "") {
+                container.innerHTML = `<span class="fw-bold text-danger"> PIN Can't be Empty </span>`;
+            }
+
+            else if (txtPin === pin) {
+                container.innerHTML = `<span class="fw-bold text-success"> Successfully Verified...!</span>`;
+                document.getElementById("txtPin").value = "";
+                document.getElementById("btn1").style.display = "none";
+            }
+            else {
+                attemptCount--;
+
+                if (attemptCount > 0) {
+                    container.innerHTML = `<span class="fw-bold text-danger">Wrong PIN</span> <br> <span class=" text-danger">Only ${attemptCount} Attempt(s) left</span>`;
+                    document.getElementById("txtPin").value = "";
+                }
+                else {
+                    // container.innerHTML = `<span class="fw-bold text-danger"> No attempts left. Try again after <span id="counter">5</span> seconds.</span>`;
+                    document.getElementById("txtPin").disabled = true;
+                    document.getElementById("btn1").disabled = true;
+                    document.getElementById("txtPin").value = "";
+                    disableCounter();
+                    // setTimeout(pinDisable, lockTime * 1000);
+
+                }
+            }
+
+        }
+        var timer;
+        var remain;
+        function disableCounter() {
+
+            remain = lockTime;
+            var container = document.getElementById("lblVerifytxt");
+            container.innerHTML = `<span class="fw-bold text-danger"> No attempts left. Try again after <span id="counter">${remain}</span> seconds.</span>`;
+
+           timer = setInterval(counter, 1000);
+
+        }
+         function counter() {
+            remain--;
+            document.getElementById("counter").innerHTML = remain;
+            if (remain <= 0) {
+                clearInterval(timer);
+                pinDisable();
+            }
+        }
+        function pinDisable() {
+            attemptCount = 3;
+            document.getElementById("txtPin").disabled = false;
+            document.getElementById("btn1").disabled = false;
+            document.getElementById("txtPin").value = "";
+            document.getElementById("lblVerifytxt").innerHTML = `<span class="fw-bold text-success">You can try now</span>`;
+        }
+    </script>
+</head>
+
+<body class="container-fluid d-flex justify-content-center ">
+    <div class=" card  border-0 w-25 mt-4" style="height:200px; background-color: #91e7e7;">
+        <div class="p-2">
+            <div class="my-2 fw-bold">Enter your PIN</div>
+            <input type="text" class="form-control" id="txtPin" maxlength="4">
+
+        </div>
+        <div id="lblVerifytxt" class="my-2"></div>
+        <div class="text-center ">
+            <button onclick="verifyClick()" class="btn btn-warning w-50" id="btn1">Verify</button>
+        </div>
+    </div>
+
+</body>
+
+</html>
